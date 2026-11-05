@@ -138,6 +138,15 @@ write_udev_rule() {
 cmd_setup() {
     command -v borg >/dev/null 2>&1 || die "borg is not installed"
     require_root
+    # a copied (not symlinked) CLI resolves SCRIPT_DIR to /usr/local and would die at the install step, after any wipe
+    [ -d "$SCRIPT_DIR/scripts" ] && [ -d "$SCRIPT_DIR/systemd-files" ] && [ -d "$SCRIPT_DIR/udev" ] \
+        || die "can't find scripts/, systemd-files/, udev/ next to $SCRIPT_DIR/bin — run setup from the git checkout: sudo ./bin/borg-backup setup"
+    # checked up front so a missing tool can't stop setup halfway through partitioning a drive
+    local tool missing=()
+    for tool in wipefs parted partprobe mkfs.ext4 blkid udevadm systemd-escape; do
+        command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
+    done
+    [ ${#missing[@]} -eq 0 ] || die "missing tools: ${missing[*]} (arch: pacman -S parted e2fsprogs util-linux; debian: apt install parted e2fsprogs util-linux)"
 
     echo "borg-backup setup$($DRY_RUN && echo ' (dry run — nothing will be changed)')"
     echo

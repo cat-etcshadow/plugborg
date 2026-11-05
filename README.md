@@ -100,4 +100,4 @@ both repos, enable the timers. optionally install `man/borg-backup.8` to
 
 ## requirements
 
-borg (tested on 1.4.x), systemd, udev.
+borg (tested on 1.4.x), systemd, udev, parted, e2fsprogs, util-linux (wipefs, blkid). setup checks for them before it asks anything.
