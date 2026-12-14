@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+vendor/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+*.min.*
+**/vault.yml
+**/docs/swagger.*
+**/src/api/schema.d.ts
+**/testdata/
+lazy-lock.json
+**/matugen/templates/
+*.j2
